@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Count Digits</title>
+</head>
+<body>
+    <h2>Count Digits of a Number</h2>
+    <input type="number" id="digitNumber" placeholder="Enter a number" />
+    <button onclick="countDigits()">Count Digits</button>
+    <p id="result"></p>
+
+    <script>
+        function countDigits() {
+            const num = document.getElementById("digitNumber").value.trim();
+            const result = document.getElementById("result");
+
+            if (num === "") {
+                result.textContent = "Please enter a number.";
+                result.style.color = "red";
+                return;
+            }
+
+            const digitsOnly = num.replace(/[^0-9]/g, '');
+
+            result.textContent = `Number of digits: ${digitsOnly.length}`;
+            result.style.color = "green";
+        }
+    </script>
+</body>
+</html>
